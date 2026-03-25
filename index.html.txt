@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0b0f1a;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+/* Card */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #f8e8ec;
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Text */
+.card h1 {
+    color: #d63384;
+    margin-top: 20px;
+}
+
+/* Cake */
+.cake {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    margin: auto;
+}
+
+/* Cake base */
+.layer {
+    position: absolute;
+    width: 120px;
+    height: 50px;
+    background: #ff85a2;
+    border-radius: 10px;
+    bottom: 0;
+}
+
+/* Cream */
+.cream {
+    position: absolute;
+    width: 120px;
+    height: 20px;
+    background: white;
+    top: 30px;
+    border-radius: 10px;
+}
+
+/* Candle */
+.candle {
+    position: absolute;
+    width: 10px;
+    height: 30px;
+    background: #fff;
+    top: -30px;
+    left: 55px;
+    border-radius: 5px;
+}
+
+/* Flame */
+.flame {
+    position: absolute;
+    width: 10px;
+    height: 15px;
+    background: orange;
+    top: -15px;
+    left: 0;
+    border-radius: 50%;
+    animation: flicker 0.3s infinite;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.2); }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px); }
+    100% { transform: translateY(100vh); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <div class="cake">
+        <div class="layer"></div>
+        <div class="cream"></div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <h1>Happy Birthday 🎉</h1>
+
+</div>
+
+<script>
+// confetti
+for (let i = 0; i < 80; i++) {
+    let c = document.createElement("div");
+    c.classList.add("confetti");
+
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration = (Math.random()*3+2) + "s";
+
+    document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
